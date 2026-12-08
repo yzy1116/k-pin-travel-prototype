@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>K-Pin</title>
+    <link rel="preload" href="assets/AlibabaPuHuiTi-2-65-Medium.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="bree.css">
+    <link rel="stylesheet" href="map.css">
+    <link rel="stylesheet" href="trip.css">
+    <script src="carousel.js" defer></script>
+    <script src="winter.js" defer></script>
+    <script src="bree.js" defer></script>
+    <script src="map.js" defer></script>
+    <script src="trip.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="device">
+      <div class="screen">
+        <div class="status-bar" aria-hidden="true">
+          <div class="status-time"><img src="assets/status-time.svg" alt=""></div>
+          <div class="dynamic-island"></div>
+          <div class="status-levels">
+            <img src="assets/status-cellular.svg" alt="">
+            <img src="assets/status-wifi.svg" alt="">
+            <img src="assets/status-battery.svg" alt="">
+          </div>
+        </div>
+        <main class="screen-scroll" id="home" aria-label="首页">
+          <div class="home-content" data-node-id="395:4776">
+            <header class="masthead">
+              <h1><img class="brand" src="assets/brand.svg" alt="K-Pin"></h1>
+              <button class="search-entry" type="button" data-route="search" aria-label="搜索">
+                <img src="assets/search.svg" alt="">
+              </button>
+            </header>
+
+            <section class="following" aria-labelledby="following-title">
+              <div class="section-bar">
+                <h2 class="section-title" id="following-title">我的关注</h2>
+                <button class="more" type="button" data-route="following">
+                  更多 <img class="right-chevron" src="assets/chevron-more.svg" alt="">
+                </button>
+              </div>
+              <div class="artist-list" id="artist-list"></div>
+            </section>
+
+            <section class="recommendations" aria-labelledby="recommendations-title">
+              <h2 class="section-title" id="recommendations-title">最近推荐</h2>
+              <div class="recommendation-track horizontal" id="recommendations" aria-label="最近推荐，左右滑动切换" tabindex="0"></div>
+            </section>
+
+            <section class="popular" aria-labelledby="popular-title" data-active-category="food">
+              <h2 class="section-title" id="popular-title">热门打卡地点</h2>
+              <div class="category-bar">
+                <div class="category-list" role="group" aria-label="热门打卡分类">
+                  <button class="category" type="button" data-category="food" aria-controls="popular-places" aria-pressed="true"><img src="assets/category-food.svg" alt="">美食</button>
+                  <button class="category" type="button" data-category="sights" aria-controls="popular-places" aria-pressed="false"><img src="assets/category-sights.svg" alt="">景点</button>
+                  <button class="category" type="button" data-category="shopping" aria-controls="popular-places" aria-pressed="false"><img src="assets/category-shopping.svg" alt="">购物</button>
+                </div>
+                <button class="refresh" type="button" aria-label="换一组热门地点" aria-controls="popular-places"><img src="assets/refresh.svg" alt=""></button>
+              </div>
+              <div class="popular-panel">
+                <div class="popular-scroll horizontal" id="popular-places" aria-label="热门地点，左右滑动切换" tabindex="0"></div>
+              </div>
+            </section>
+
+            <section class="events" aria-labelledby="events-title">
+              <h2 class="section-title" id="events-title">不可错过的活动</h2>
+              <div class="event-track horizontal" id="event-tickets" aria-label="活动，左右滑动浏览" tabindex="0"></div>
+            </section>
+
+            <section class="artist-places" aria-labelledby="artist-places-title">
+              <h2 class="section-title" id="artist-places-title">关注艺人的打卡地点</h2>
+              <div class="artist-groups" id="artist-groups"></div>
+            </section>
+
+            <section class="other-places" aria-labelledby="other-places-title">
+              <h2 class="section-title" id="other-places-title">其他热门打卡地点</h2>
+              <div class="masonry" id="masonry"></div>
+            </section>
+          </div>
+          <div class="scroll-clearance" aria-hidden="true"></div>
+        </main>
+
+        <section class="subpage map-page" id="map-page" data-node-id="177:1384" aria-label="地图" tabindex="-1" hidden>
+          <div class="bree-map main-map" role="region" aria-label="地图，可拖动、双指缩放，或用方向键和加减键操作" tabindex="0">
+            <div class="bree-map-viewport">
+              <div class="bree-map-art" data-node-id="177:1386"><img src="assets/bree-map-original.png" alt="" draggable="false"></div>
+              <div class="bree-map-tiles" hidden></div>
+              <div class="bree-map-markers" id="main-map-markers"></div>
+              <span class="bree-map-position" role="img" aria-label="地图示意位置" hidden></span>
+            </div>
+            <div class="bree-map-controls">
+              <div class="bree-map-filters" role="group" aria-label="地图地点分类" data-node-id="177:1495">
+                <button type="button" data-map-filter="food" aria-label="美食" aria-pressed="false" aria-controls="main-map-markers"><span class="bree-pin bree-pin--food"></span></button>
+                <button type="button" data-map-filter="sights" aria-label="景点" aria-pressed="false" aria-controls="main-map-markers"><span class="bree-pin bree-pin--sights"></span></button>
+                <button type="button" data-map-filter="shopping" aria-label="购物" aria-pressed="false" aria-controls="main-map-markers"><span class="bree-pin bree-pin--shopping"></span></button>
+                <button type="button" data-map-filter="events" aria-label="活动" aria-pressed="false" aria-controls="main-map-markers"><span class="bree-pin bree-pin--events"></span></button>
+              </div>
+              <button class="bree-map-locate" type="button" aria-label="定位到当前位置" aria-pressed="false"><img src="assets/map-locate.svg" alt=""></button>
+            </div>
+            <a class="bree-map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden>© OpenStreetMap</a>
+            <p class="bree-map-message" role="status" hidden></p>
+            <p class="map-artist-empty" role="status" hidden>暂无该艺人的地点</p>
+          </div>
+          <div class="map-fade" aria-hidden="true"></div>
+          <div class="map-artist-tools" aria-label="地图艺人">
+            <button class="map-current-artist" type="button" data-map-list-toggle aria-controls="map-artist-list" aria-expanded="false" aria-label="当前艺人 金玟庭，切换艺人">
+              <img src="assets/artist-winter.png" alt="">
+            </button>
+            <button class="map-artist-tool" type="button" data-map-list-toggle aria-controls="map-artist-list" aria-expanded="false" aria-label="展开已选艺人">
+              <img src="assets/map-artist-expand.svg" alt="">
+            </button>
+            <button class="map-artist-tool" type="button" data-map-picker-open aria-controls="map-artist-picker" aria-label="添加艺人">
+              <img src="assets/map-artist-add.svg" alt="">
+            </button>
+          </div>
+          <div class="map-artist-list" id="map-artist-list" aria-label="已选艺人" hidden></div>
+          <div class="map-search-bar" data-node-id="177:1393">
+            <button type="button" data-route="search" aria-label="搜索"><img src="assets/map-search.svg" alt=""></button>
+            <button type="button" data-route="search-photo" aria-label="图片搜索"><img src="assets/map-camera.svg" alt=""></button>
+          </div>
+          <section class="map-place" aria-labelledby="map-place-title" tabindex="-1" hidden>
+            <button class="bree-map-search map-place-back" type="button" data-back aria-label="返回地图">
+              <img src="assets/bree-search-back.svg" alt=""><span></span>
+              <span class="bree-search-clear"><img src="assets/bree-search-clear.svg" alt=""></span>
+            </button>
+            <div class="map-place-card">
+              <div class="map-place-heading">
+                <h1 id="map-place-title"></h1>
+                <button class="bree-action bree-save map-place-save" type="button" data-place-save="" aria-pressed="false" hidden>
+                  <span class="bree-action-icon bree-action-icon--save"></span>收藏
+                </button>
+              </div>
+              <p class="map-place-category"><span class="bree-pin"></span><span></span></p>
+              <div class="map-place-facts"></div>
+              <div class="map-place-photo"></div>
+            </div>
+          </section>
+          <div class="map-picker-layer" hidden>
+            <section class="map-picker" id="map-artist-picker" role="dialog" aria-modal="true" aria-labelledby="map-picker-title" tabindex="-1" data-node-id="177:913">
+              <header class="map-picker-header">
+                <h2 id="map-picker-title">选择艺人</h2>
+                <button class="map-picker-close" type="button" aria-label="关闭艺人选择"><img src="assets/map-picker-close.svg" alt=""></button>
+              </header>
+              <label class="map-picker-search" data-node-id="177:999">
+                <img src="assets/map-picker-search.svg" alt="">
+                <input type="search" placeholder="搜索团体/个人" aria-label="搜索团体或个人" autocomplete="off">
+              </label>
+              <div class="map-picker-tabs" role="group" aria-label="团体分类" data-node-id="177:1004">
+                <button type="button" data-picker-category="girls" aria-pressed="false">女团</button>
+                <button type="button" data-picker-category="boys" aria-pressed="true">男团</button>
+              </div>
+              <div class="map-picker-results">
+                <button class="map-picker-group-back" type="button" aria-label="返回团体列表" hidden><img src="assets/map-picker-back.svg" alt=""><span></span></button>
+                <div class="map-picker-grid" data-node-id="177:1009"></div>
+                <p class="map-picker-empty" role="status" hidden>没有找到相关艺人</p>
+              </div>
+              <div class="map-picker-tray" hidden>
+                <div class="map-picker-selected" aria-label="已选艺人"></div>
+                <button class="map-picker-confirm" type="button">确认</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="subpage trip-page" id="trip-page" data-node-id="180:2359" aria-label="行程" tabindex="-1" hidden>
+          <div class="trip-list-view">
+            <div class="trip-list-scroll">
+              <h1>我的行程</h1>
+              <div class="trip-list"></div>
+            </div>
+            <button class="trip-create" type="button" data-route="trip/calendar" aria-label="添加行程"><img src="assets/trip-create-plus.svg" alt=""></button>
+          </div>
+
+          <div class="trip-calendar" data-node-id="180:2638" hidden>
+            <header class="trip-calendar-header">
+              <h1>你想去多久？</h1>
+              <button class="trip-calendar-close" type="button" aria-label="关闭日历"><img src="assets/map-picker-close.svg" alt=""></button>
+            </header>
+            <div class="trip-calendar-month">
+              <button type="button" data-trip-month="-1" aria-label="上个月"><img src="assets/trip-calendar-arrow.svg" alt=""></button>
+              <p aria-live="polite"></p>
+              <button type="button" data-trip-month="1" aria-label="下个月"><img src="assets/trip-calendar-arrow.svg" alt=""></button>
+            </div>
+            <div class="trip-weekdays" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+            <div class="trip-calendar-grid" aria-label="选择出发和返回日期"></div>
+            <p class="trip-calendar-feedback" role="status"></p>
+            <button class="trip-confirm trip-calendar-confirm" type="button" disabled>确认</button>
+          </div>
+
+          <div class="trip-detail" data-node-id="180:2295" hidden>
+            <div class="trip-detail-map" aria-hidden="true"></div>
+            <div class="bree-map trip-expanded-map" data-node-id="180:2929" role="region" aria-label="行程地图，可拖动和缩放" tabindex="0" hidden>
+              <div class="bree-map-viewport">
+                <div class="bree-map-art"><img src="assets/trip-route-map.png" alt="" draggable="false"></div>
+                <div class="bree-map-tiles" hidden></div>
+                <svg class="trip-map-line-layer" aria-hidden="true"><path class="trip-map-lines"></path></svg>
+                <div class="bree-map-markers" id="trip-map-markers"></div>
+                <span class="bree-map-position" role="img" aria-label="你的位置" hidden></span>
+              </div>
+              <div class="bree-map-controls">
+                <div class="bree-map-filters" role="group" aria-label="筛选行程地点">
+                  <button type="button" data-map-filter="food" aria-label="美食" aria-pressed="false" aria-controls="trip-map-markers"><span class="bree-pin bree-pin--food"></span></button>
+                  <button type="button" data-map-filter="sights" aria-label="景点" aria-pressed="false" aria-controls="trip-map-markers"><span class="bree-pin bree-pin--sights"></span></button>
+                  <button type="button" data-map-filter="shopping" aria-label="购物" aria-pressed="false" aria-controls="trip-map-markers"><span class="bree-pin bree-pin--shopping"></span></button>
+                  <button type="button" data-map-filter="events" aria-label="活动" aria-pressed="false" aria-controls="trip-map-markers"><span class="bree-pin bree-pin--events"></span></button>
+                  <button type="button" data-map-filter="personal" aria-label="个人地点" aria-pressed="false" aria-controls="trip-map-markers"><span class="bree-pin bree-pin--personal"></span></button>
+                </div>
+                <button class="bree-map-locate" type="button" aria-label="定位到当前位置" aria-pressed="false"><img src="assets/trip-route-locate.svg" alt=""></button>
+              </div>
+              <a class="bree-map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden>© OpenStreetMap</a>
+              <p class="bree-map-message" role="status" hidden></p>
+              <p class="trip-map-caption" hidden>含示意点位</p>
+            </div>
+            <div class="trip-detail-tools">
+              <button type="button" data-back aria-label="返回我的行程"><img src="assets/trip-back.svg" alt=""></button>
+              <button class="trip-share-open" type="button" aria-label="分享行程"><img src="assets/trip-share.svg" alt=""></button>
+              <button class="trip-settings" type="button" aria-label="行程设置"><img src="assets/trip-settings.svg" alt=""></button>
+            </div>
+            <div class="trip-detail-scroll">
+              <header class="trip-detail-header">
+                <button class="trip-detail-grip" type="button" aria-label="查看行程地图"></button>
+                <h1></h1>
+                <button class="trip-detail-dates" type="button" aria-label="调整行程日期"><span></span><img src="assets/trip-chevron.svg" alt=""></button>
+              </header>
+              <nav class="trip-day-tabs horizontal" aria-label="行程日期"></nav>
+              <div class="trip-itinerary"></div>
+            </div>
+            <button class="trip-ai-open" type="button">AI 助手</button>
+          </div>
+
+          <div class="trip-overlay" hidden>
+            <section class="trip-dialog" role="dialog" aria-modal="true" aria-labelledby="trip-dialog-title" tabindex="-1">
+              <header class="trip-dialog-header">
+                <button class="trip-dialog-back" type="button" aria-label="返回地点添加方式" hidden><img src="assets/trip-back.svg" alt=""></button>
+                <h2 id="trip-dialog-title"></h2>
+                <button class="trip-dialog-close" type="button" aria-label="关闭"><img src="assets/map-picker-close.svg" alt=""></button>
+              </header>
+              <div class="trip-source-actions" hidden>
+                <button type="button" data-trip-source="search">搜索个人地点<img src="assets/trip-chevron.svg" alt=""></button>
+                <button type="button" data-trip-source="saved">从收藏夹获取<img src="assets/trip-chevron.svg" alt=""></button>
+              </div>
+              <div class="trip-place-picker" data-node-id="180:1756" hidden>
+                <form class="trip-place-search" hidden><img src="assets/map-picker-search.svg" alt=""><input name="query" type="search" placeholder="搜索店名、地标或地址" aria-label="搜索个人地点" autocomplete="off" maxlength="160" required><button type="submit">搜索</button></form>
+                <div class="trip-poi-tools" hidden><button type="button" class="trip-poi-manual">手动标点</button><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+                <nav class="trip-place-categories" aria-label="地点类别"></nav>
+                <div class="trip-place-filters">
+                  <select class="trip-region" aria-label="筛选地区"></select>
+                  <select class="trip-artist" aria-label="筛选艺人"></select>
+                </div>
+                <div class="trip-picker-scroll"><div class="trip-picker-results"></div><p class="trip-picker-end"></p></div>
+                <button class="trip-confirm trip-picker-confirm" type="button" disabled>确认</button>
+              </div>
+              <form class="trip-poi-form" hidden>
+                <label>地点名称<input name="placeName" maxlength="100" required></label>
+                <label>纬度<input name="latitude" type="number" min="-85" max="85" step="any" required></label>
+                <label>经度<input name="longitude" type="number" min="-180" max="180" step="any" required></label>
+                <button class="trip-confirm" type="submit">添加</button>
+              </form>
+              <form class="trip-stop-edit" hidden>
+                <div class="trip-time-fields"><label>开始时间<input type="time" name="start"></label><label>结束时间<input type="time" name="end"></label></div>
+                <label>文字备注<textarea name="note" rows="3" maxlength="500"></textarea></label>
+                <p class="trip-edit-feedback" role="status"></p>
+                <button class="trip-stop-remove" type="button">移除地点</button>
+                <button class="trip-confirm" type="submit">保存</button>
+              </form>
+              <div class="trip-share-panel" data-node-id="182:3653" hidden>
+                <div class="trip-share-options">
+                  <button type="button" data-trip-share="copy"><img src="assets/trip-share-link.svg" alt="">复制链接</button>
+                  <button type="button" data-trip-share="wechat"><span class="trip-wechat-logo"><img src="assets/trip-share-wechat.png" alt=""></span>微信分享</button>
+                  <button type="button" data-trip-share="qq"><img src="assets/trip-share-qq.png" alt="">QQ分享</button>
+                </div>
+                <input class="trip-share-link" aria-label="行程链接" readonly hidden>
+                <p class="trip-share-status" role="status"></p>
+              </div>
+              <form class="trip-settings-form" data-node-id="180:1829" hidden>
+                <label class="trip-settings-field">自定义封面
+                  <span class="trip-custom-cover"><img src="assets/trip-cover-add.svg" alt=""><img class="trip-cover-preview" alt="封面预览" hidden><input type="file" accept="image/*" aria-label="选择自定义封面"></span>
+                </label>
+                <label class="trip-settings-field">名称<input class="trip-settings-pill" name="title" type="text" required maxlength="36"></label>
+                <label class="trip-settings-field">权限设置
+                  <span class="trip-settings-pill trip-settings-choice"><img src="assets/trip-privacy-lock.svg" alt=""><select name="privacy" aria-label="权限设置"><option value="private">仅自己可见</option><option value="link">持链接可见</option></select><span>修改</span></span>
+                </label>
+                <div class="trip-settings-field">周期<button class="trip-settings-pill trip-settings-period" type="button"><span></span><span>修改</span></button></div>
+                <label class="trip-settings-field">交通偏好
+                  <span class="trip-settings-pill trip-settings-choice"><select name="transport" aria-label="交通偏好"><option>步行</option><option>公共交通</option><option>驾车</option></select><span>修改</span></span>
+                </label>
+                <div class="trip-settings-field">
+                  <button class="trip-settings-pill trip-settings-lodging" type="button" role="switch" aria-checked="false"><span>自动映射前一日终点住宿</span><img src="assets/trip-setting-toggle.svg" alt=""></button>
+                  <small>前一日最后一站为住宿时，可显示为次日的起点</small>
+                </div>
+                <p class="trip-settings-feedback" role="status"></p>
+                <button class="trip-settings-delete" type="button"><img src="assets/trip-delete.svg" alt="">删除旅行</button>
+              </form>
+              <div class="trip-delete-confirm" hidden>
+                <p>删除此行程及其中的地点和备注？</p>
+                <button type="button" class="trip-delete-cancel">取消</button><button type="button" class="trip-delete-accept">删除</button>
+              </div>
+              <div class="trip-pin-sheet" hidden>
+                <p class="trip-pin-category"></p><h3></h3><p class="trip-pin-address"></p><p class="trip-pin-order"></p>
+              </div>
+              <div class="trip-assistant" data-node-id="180:2410" hidden>
+                <div class="trip-chat-log" role="log" aria-live="polite"></div>
+                <div class="trip-chat-prompts">
+                  <button type="button" data-trip-chat="route"><img src="assets/trip-chat-route.svg" alt="">路线优化</button>
+                  <button type="button" data-trip-chat="currency"><img src="assets/trip-chat-currency.svg" alt="">实时汇率</button>
+                  <button type="button" data-trip-chat="translate"><img src="assets/trip-chat-translate.svg" alt="">照片翻译</button>
+                </div>
+                <input class="trip-chat-photo" type="file" accept="image/*" aria-label="选择待翻译图片" hidden>
+                <form class="trip-chat-form">
+                  <input name="question" placeholder="发消息..." aria-label="向行程助手提问" required autocomplete="off">
+                  <button type="submit">发送</button>
+                </form>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="subpage search-page" id="search-page" data-node-id="382:4225" aria-label="搜索页" tabindex="-1" hidden>
+          <div class="search-toolbar">
+            <button class="page-back" type="button" data-back aria-label="返回首页"><img src="assets/search-back.svg" alt=""></button>
+            <form class="global-search-form" id="global-search-form" role="search">
+              <input id="global-search" type="search" aria-label="搜索艺人和地点" autocomplete="off">
+              <button id="global-search-camera" type="button" data-route="search-photo" aria-label="图片搜索"><img src="assets/search-camera.svg" alt=""></button>
+              <button id="global-search-clear" class="global-search-clear" type="button" aria-label="清空搜索词" hidden>
+                <img src="assets/search-query-clear-bg.svg" alt=""><img src="assets/search-query-clear-mark.svg" alt="">
+              </button>
+              <img src="assets/search-divider.svg" alt="">
+              <button class="global-search-submit" type="submit">搜索</button>
+            </form>
+          </div>
+          <section class="search-history" id="search-history" aria-labelledby="search-history-title">
+            <div class="search-history-heading">
+              <h2 id="search-history-title">历史记录</h2>
+              <button id="clear-search-history" type="button" aria-label="清空历史记录"><img src="assets/search-clear.svg" alt=""></button>
+            </div>
+            <div class="search-history-chips" id="search-history-chips"></div>
+            <p class="page-empty" id="search-history-note" aria-live="polite" hidden></p>
+          </section>
+          <section class="search-results" id="search-results" aria-labelledby="search-results-title" hidden>
+            <h2 id="search-results-title">搜索结果</h2>
+            <ul id="search-result-list"></ul>
+            <section class="search-related" id="search-related" aria-labelledby="search-related-title" hidden>
+              <h2 id="search-related-title">相关推荐</h2>
+              <div class="search-related-grid" id="search-related-grid"></div>
+            </section>
+            <p class="page-empty" id="search-empty" aria-live="polite" hidden>没有找到相关内容</p>
+          </section>
+        </section>
+        <div class="search-result-fade" aria-hidden="true"></div>
+
+        <section class="subpage following-page" id="following-page" data-node-id="403:6313" aria-labelledby="following-page-title" tabindex="-1" hidden>
+          <header class="following-header">
+            <button class="page-back" type="button" data-back aria-label="返回首页"><img src="assets/following-back.svg" alt=""></button>
+            <h1 id="following-page-title">我的关注</h1>
+          </header>
+          <label class="following-search">
+            <img src="assets/following-search.svg" alt="">
+            <input id="following-query" type="search" placeholder="搜索我的关注" aria-label="搜索我的关注" autocomplete="off">
+          </label>
+          <div class="following-sort">
+            <span>排序方式</span>
+            <button class="following-sort-trigger" id="following-sort-trigger" type="button" aria-expanded="false" aria-controls="following-sort-options">
+              <span id="following-sort-label">最常访问</span><img src="assets/following-sort.svg" alt="">
+            </button>
+            <div class="following-sort-options" id="following-sort-options" role="group" aria-label="排序方式" hidden>
+              <button type="button" data-follow-sort="frequent" aria-pressed="true">最常访问</button>
+              <button type="button" data-follow-sort="recent" aria-pressed="false">最近关注</button>
+            </div>
+          </div>
+          <ul class="followed-artists" id="followed-artists"></ul>
+          <p class="page-empty" id="following-end" role="status">-没有更多了-</p>
+        </section>
+
+        <section class="subpage winter-page" id="winter-page" data-node-id="430:7230" aria-labelledby="winter-name" tabindex="-1" hidden>
+          <header class="winter-hero">
+            <div class="winter-cover"><img src="assets/winter-profile-cover.png" alt=""></div>
+            <div class="winter-cover-top" aria-hidden="true"></div>
+            <div class="winter-cover-bottom" aria-hidden="true"></div>
+            <button class="winter-hero-action winter-hero-back" type="button" data-back aria-label="返回">
+              <img class="winter-action-glass" src="assets/winter-header-glass.svg" alt="">
+              <img src="assets/winter-back.svg" alt="">
+            </button>
+            <button class="winter-hero-action winter-options" type="button" data-route="artist/winter/options" aria-label="更多选项">
+              <img class="winter-action-glass" src="assets/winter-header-glass.svg" alt="">
+              <img src="assets/winter-more.svg" alt="">
+            </button>
+            <h1 id="winter-name">金玟庭</h1>
+            <p class="winter-agency"><img src="assets/winter-agency.svg" alt="">SM ENTERTAINMENT 旗下女子组合 aespa</p>
+            <p class="winter-fans">284.0万粉丝</p>
+            <button class="winter-follow" id="winter-follow" type="button" aria-pressed="true">
+              <img src="assets/winter-follow-plus.svg" alt="" hidden><span>已关注</span>
+            </button>
+            <section class="winter-related" id="winter-related" aria-labelledby="winter-related-heading" hidden>
+              <h2 id="winter-related-heading">关联艺人</h2>
+              <div class="winter-related-list" id="winter-related-list"></div>
+            </section>
+            <button class="winter-more-toggle" id="winter-more-toggle" type="button" aria-expanded="false" aria-controls="winter-related">
+              <span>展开查看更多</span><img src="assets/winter-expand.svg" alt="">
+            </button>
+          </header>
+          <section class="winter-footprints" aria-labelledby="winter-footprints-title">
+            <div class="winter-tools">
+              <button class="page-back winter-compact-back" type="button" data-back aria-label="返回">
+                <img src="assets/winter-scroll-back.svg" alt="">
+              </button>
+              <h2 id="winter-footprints-title">——寻找TA的足迹——</h2>
+              <div class="category-list winter-categories" role="group" aria-label="艺人足迹分类">
+                <button class="category" type="button" data-winter-category="food" aria-controls="winter-results" aria-pressed="true"><img src="assets/winter-food-active.svg" alt="">美食</button>
+                <button class="category" type="button" data-winter-category="sights" aria-controls="winter-results" aria-pressed="false"><img src="assets/winter-sights-icon.svg" alt="">景点</button>
+                <button class="category" type="button" data-winter-category="shopping" aria-controls="winter-results" aria-pressed="false"><img src="assets/winter-shopping-icon.svg" alt="">购物</button>
+                <button class="category" type="button" data-winter-category="events" aria-controls="winter-results" aria-pressed="false"><img src="assets/winter-activity.svg" alt="">活动</button>
+              </div>
+            </div>
+            <div class="winter-results" id="winter-results"></div>
+          </section>
+        </section>
+
+        <section class="subpage bree-page" id="bree-page" aria-label="Bree coffee 地点详情" tabindex="-1" hidden>
+          <div class="bree-overview" data-node-id="171:55">
+            <div class="bree-map" role="region" aria-label="地点地图，可拖动、双指缩放，或用方向键和加减键操作" tabindex="0">
+              <div class="bree-map-viewport">
+                <div class="bree-map-art">
+                  <img src="assets/bree-map-original.png" alt="" draggable="false">
+                </div>
+                <div class="bree-map-tiles" hidden></div>
+                <div class="bree-map-markers" id="bree-map-markers"></div>
+                <span class="bree-map-position" role="img" aria-label="你的位置" hidden></span>
+              </div>
+              <button class="bree-map-search" type="button" data-back aria-label="返回上一页">
+                <img src="assets/bree-search-back.svg" alt="">Bree coffee
+                <span class="bree-search-clear"><img src="assets/bree-search-clear.svg" alt=""></span>
+              </button>
+              <div class="bree-map-controls">
+                <div class="bree-map-filters" role="group" aria-label="地图地点分类">
+                  <button type="button" data-map-filter="food" aria-label="美食" aria-pressed="false" aria-controls="bree-map-markers"><span class="bree-pin bree-pin--food"></span></button>
+                  <button type="button" data-map-filter="sights" aria-label="景点" aria-pressed="false" aria-controls="bree-map-markers"><span class="bree-pin bree-pin--sights"></span></button>
+                  <button type="button" data-map-filter="shopping" aria-label="购物" aria-pressed="false" aria-controls="bree-map-markers"><span class="bree-pin bree-pin--shopping"></span></button>
+                  <button type="button" data-map-filter="events" aria-label="活动" aria-pressed="false" aria-controls="bree-map-markers"><span class="bree-pin bree-pin--events"></span></button>
+                </div>
+                <button class="bree-map-locate" type="button" aria-label="定位到当前位置" aria-pressed="false"><img src="assets/bree-map-locate.svg" alt=""></button>
+              </div>
+              <a class="bree-map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden>© OpenStreetMap</a>
+              <p class="bree-map-message" role="status" hidden></p>
+            </div>
+
+            <div class="bree-summary">
+              <button class="bree-summary-grip" type="button" aria-controls="bree-detail" aria-label="展开地点信息"></button>
+              <button class="bree-summary-title" type="button" aria-controls="bree-detail" aria-label="打开 Bree coffee 详细信息">Bree coffee</button>
+              <p class="bree-address-line"><span>首尔特别市中区水标路10街19号</span><span>1.7km</span></p>
+              <p class="bree-rating"><strong>4.6分</strong><span>评论 21K</span></p>
+              <div class="bree-gallery horizontal" data-bree-photos aria-label="Bree coffee 照片，左右滑动查看" tabindex="0"></div>
+            </div>
+
+            <nav class="bree-actions" aria-label="地点操作">
+              <button type="button" class="bree-action bree-checkin" aria-pressed="false"><span class="bree-action-icon bree-action-icon--checkin"></span><span class="bree-checkin-label">打卡</span></button>
+              <button type="button" class="bree-action bree-save" data-place-save="bree-coffee" aria-pressed="false"><span class="bree-action-icon bree-action-icon--save"></span>收藏</button>
+              <button type="button" class="bree-action" data-route="place/bree-coffee/share" data-title="分享"><span class="bree-action-icon bree-action-icon--share"></span>分享</button>
+              <button type="button" class="bree-action" data-route="place/bree-coffee/phone" data-title="电话"><span class="bree-action-icon bree-action-icon--phone"></span>电话</button>
+              <button type="button" class="bree-action-pill" data-route="place/bree-coffee/navigate" data-title="导航">导航</button>
+              <button type="button" class="bree-action-pill bree-action-pill--pink" data-route="place/bree-coffee/route" data-title="路线">路线</button>
+            </nav>
+          </div>
+
+          <article class="bree-detail" id="bree-detail" data-node-id="171:225" aria-labelledby="bree-detail-title" tabindex="-1" hidden>
+            <header class="bree-detail-header">
+              <div class="bree-detail-controls">
+                <button type="button" class="bree-collapse" aria-label="返回地图"><img src="assets/bree-detail-back.svg" alt=""></button>
+                <button type="button" data-back aria-label="关闭地点详情"><img src="assets/bree-detail-close.svg" alt=""></button>
+              </div>
+              <h1 id="bree-detail-title">Bree coffee</h1>
+              <p class="bree-address-line"><span>首尔特别市中区水标路10街19号</span><span>1.7km</span></p>
+              <p class="bree-rating"><strong>4.6分</strong><span>评论 21K</span></p>
+              <div class="bree-gallery horizontal" data-bree-photos aria-label="Bree coffee 照片，左右滑动查看" tabindex="0"></div>
+            </header>
+            <div class="bree-info">
+              <nav class="bree-detail-tabs" aria-label="地点详情分栏">
+                <button class="bree-index-back bree-collapse" type="button" aria-label="返回地图"><img src="assets/bree-detail-back.svg" alt=""></button>
+                <button type="button" data-bree-section="bree-intro" aria-current="true">首页</button>
+                <button type="button" data-bree-section="bree-menu">菜单</button>
+                <button type="button" data-bree-section="bree-reviews">评价</button>
+                <button type="button" data-bree-section="bree-photos">照片</button>
+              </nav>
+              <section class="bree-intro" id="bree-intro" aria-label="地点信息">
+                <ul class="bree-facts">
+                  <li><img src="assets/bree-detail-artists.svg" alt=""><div class="bree-artist-chips"><button type="button" data-route="artist/winter">金玟庭</button><button type="button" data-route="artist/aespa">aespa</button><button type="button" data-route="artist/joshua" data-title="洪知秀">洪知秀</button></div></li>
+                  <li><img src="assets/bree-detail-address.svg" alt="">首尔特别市中区水标路10街19号</li>
+                  <li><img src="assets/bree-detail-hours.svg" alt=""><span>营业时间：每天 09:30-20:30<br>最后点单时间: 外带20:30 堂食20:00</span></li>
+                  <li><img src="assets/bree-detail-phone.svg" alt="">0507-1331-5076</li>
+                  <li><img src="assets/bree-detail-source.svg" alt="">来源</li>
+                </ul>
+                <div class="bree-source">
+                  <h2>金玟庭 的 Instagram</h2>
+                  <p><img src="assets/bree-detail-date.svg" alt="">2025-11-23 @imwinter 到访</p>
+                  <div class="bree-source-card">
+                    <div class="bree-source-photos" data-bree-photos></div>
+                    <button type="button" data-route="place/bree-coffee/source" data-title="金玟庭 的 Instagram" aria-label="查看 Instagram 来源"><img src="assets/bree-detail-source-arrow.svg" alt=""></button>
+                  </div>
+                </div>
+              </section>
+              <section class="bree-detail-section" id="bree-menu">
+                <h2><button type="button" data-route="place/bree-coffee/menu" data-title="菜单">菜单 <span class="bree-menu-count">(12)</span> <img src="assets/bree-detail-section-arrow.svg" alt=""></button></h2>
+                <div class="bree-menu-track horizontal" data-bree-photos aria-label="菜单照片，左右滑动查看" tabindex="0"></div>
+              </section>
+              <section class="bree-detail-section" id="bree-reviews">
+                <h2><button type="button" data-route="place/bree-coffee/reviews" data-title="评价">评价 <span class="bree-review-count">4,322</span> <img src="assets/bree-detail-section-arrow.svg" alt=""></button></h2>
+                <article class="bree-review">
+                  <h3><img src="assets/bree-review-avatar-original.png" alt="" loading="lazy">小炸不爱吃香菜</h3>
+                  <div class="bree-review-photos horizontal" data-bree-photos aria-label="评价照片，左右滑动查看" tabindex="0"></div>
+                  <p>来打开金冬天同款啦！好开心，好好吃呀！店员小姐姐态度特别好 =v=</p>
+                  <p>店员小姐姐知道我是来打卡的专门把金冬天的签名拿出来让我拍照！蛋糕也非常美味！强推！</p>
+                  <div class="bree-review-stats"><span><img src="assets/bree-detail-heart.svg" alt="点赞">56</span><span><img src="assets/bree-detail-comment.svg" alt="评论">15</span></div>
+                </article>
+              </section>
+              <section class="bree-detail-section" id="bree-photos">
+                <h2><button type="button" data-route="place/bree-coffee/photos" data-title="照片">照片 <img src="assets/bree-detail-section-arrow.svg" alt=""></button></h2>
+                <div class="bree-photo-grid" data-bree-photos></div>
+              </section>
+            </div>
+          </article>
+          <dialog class="bree-photo-viewer" aria-label="Bree coffee 照片预览">
+            <button class="bree-viewer-close" type="button" aria-label="关闭照片预览" autofocus><img src="assets/bree-detail-close.svg" alt=""></button>
+            <div class="bree-viewer-track horizontal" aria-label="大图，左右滑动切换" tabindex="0"></div>
+            <div class="bree-viewer-navigation">
+              <button type="button" class="bree-viewer-previous" aria-label="上一张"><img src="assets/bree-detail-back.svg" alt=""></button>
+              <p class="bree-viewer-count" aria-live="polite"></p>
+              <button type="button" class="bree-viewer-next" aria-label="下一张"><img src="assets/bree-detail-back.svg" alt=""></button>
+            </div>
+            <div class="home-indicator" aria-hidden="true"></div>
+          </dialog>
+        </section>
+
+        <section class="subpage profile-page" id="profile-page" data-node-id="175:494" aria-label="我的" tabindex="-1" hidden>
+          <header class="profile-header">
+            <span class="profile-cover" aria-hidden="true"><img src="assets/profile-cover.png" alt=""></span>
+            <div class="profile-tools">
+              <button type="button" data-route="profile/appearance" aria-label="外观"><img src="assets/profile-appearance.svg" alt=""></button>
+              <button type="button" data-route="profile/settings" aria-label="设置"><img src="assets/profile-settings.svg" alt=""></button>
+            </div>
+            <div class="profile-identity">
+              <span class="profile-avatar"><img src="assets/bree-review-avatar-original.png" alt=""></span>
+              <div class="profile-copy">
+                <div class="profile-name"><h1>炸鱼花</h1><button type="button" data-route="profile/edit" aria-label="编辑资料"><img src="assets/profile-edit.svg" alt=""></button></div>
+                <p>IP: 广东</p>
+                <p>这个人很懒，还什么都没写~</p>
+              </div>
+            </div>
+            <div class="profile-membership">
+              <span><img src="assets/profile-membership.svg" alt="">新会员88折</span>
+              <button type="button" data-route="profile/membership">会员中心</button>
+            </div>
+          </header>
+          <div class="profile-content">
+            <nav class="profile-sections" aria-label="我的内容">
+              <button type="button" data-profile-saved aria-current="page"><img src="assets/profile-saved.svg" alt="">收藏地点</button>
+              <button type="button" data-route="profile/checkins"><img src="assets/profile-checkins.svg" alt="">打卡纪录</button>
+              <button type="button" data-route="profile/messages"><img src="assets/profile-messages.svg" alt="">互动消息</button>
+              <button type="button" data-route="following"><img src="assets/profile-following.svg" alt="">关注艺人</button>
+              <button type="button" data-route="profile/history"><img src="assets/profile-history.svg" alt="">浏览足迹</button>
+            </nav>
+            <div class="winter-results profile-places" aria-label="收藏地点列表"></div>
+            <p class="page-empty profile-empty" hidden>暂无收藏地点</p>
+          </div>
+        </section>
+
+        <nav class="tab-bar" aria-label="底部导航" data-node-id="406:7121">
+          <span class="tab-glass" aria-hidden="true"></span>
+          <button class="tab" type="button" data-home aria-current="page">
+            <img src="assets/nav-home-mark.svg" alt="">
+            首页
+          </button>
+          <button class="tab" type="button" data-route="map">
+            <img class="tab-default-icon" src="assets/nav-map.svg" alt="">
+            <img class="tab-selected-icon" src="assets/nav-map-selected.svg" alt="">
+            地图
+          </button>
+          <button class="tab" type="button" data-route="trip">
+            <img class="tab-default-icon" src="assets/nav-trip.svg" alt="">
+            <img class="tab-selected-icon" src="assets/nav-trip-selected.svg" alt="">
+            行程
+          </button>
+          <button class="tab" type="button" data-route="profile">
+            <img class="tab-default-icon" src="assets/nav-profile.svg" alt="">
+            <img class="tab-selected-icon" src="assets/nav-profile-selected.svg" alt="">
+            我的
+          </button>
+        </nav>
+        <div class="home-indicator" aria-hidden="true"></div>
+
+        <dialog class="route-dialog" aria-labelledby="route-title">
+          <div class="route-card">
+            <h2 id="route-title"></h2>
+            <p>页面待接入</p>
+            <form method="dialog"><button type="submit" autofocus>返回首页</button></form>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </body>
+</html>
